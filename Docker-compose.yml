@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+
+  web:
+    build: .
+    container_name: php_web
+    ports:
+      - "8081:80"
+    volumes:
+      - ./App:/var/www/html
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_bd
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: universidad
+      MYSQL_USER: cesar
+      MYSQL_PASSWORD: 123456
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - ./Mysql:/docker-entrypoint-initdb.d
